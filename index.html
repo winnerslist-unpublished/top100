@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070707">
+<meta name="robots" content="noindex, nofollow">
+<title>Second Contact — Concept Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--yellow:#eaff00;--txt:#f2f2f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,Arial,Helvetica,sans-serif}
+header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1600px;margin:auto}
+header strong{font-size:13px;letter-spacing:.04em}header .status{color:#d6d6d6;font-size:12px;border:1px solid #616161;border-radius:99px;padding:7px 11px;line-height:1.4;text-align:right}
+main{width:100%;max-width:1630px;margin:0 auto 30px}section{display:none}section.active{display:block}
+.frame{position:relative;width:100%;margin:auto;line-height:0;overflow:hidden}.frame img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.hotspot{position:absolute;display:block;cursor:pointer;appearance:none;border:2px solid transparent;background:transparent;border-radius:999px;color:transparent;font-size:0;transition:box-shadow .2s ease,background .2s ease}
+.hotspot:hover{box-shadow:0 0 0 3px rgba(234,255,0,.38);background:rgba(234,255,0,.06)}.hotspot:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#top100{left:29.4%;top:20.5%;width:39.1%;height:8.1%}#place60{left:35.4%;top:76.1%;width:22.1%;height:6.5%}
+.toolbar{max-width:1100px;margin:12px auto;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+.toolbar button{border:1px solid #777;background:#161616;color:#eee;font-size:14px;padding:11px 17px;border-radius:12px;cursor:pointer}
+.toolbar button:hover,.toolbar button:focus-visible{border-color:var(--yellow)}
+.hint{font-size:13px;color:#bcbcbc;text-align:center;margin:9px 0 20px;line-height:1.5;padding:0 14px}
+footer{max-width:1200px;margin:24px auto;padding:16px;color:#bbb;border-top:1px solid #2a2a2a;text-align:center;font-size:12px;line-height:1.65}
+@media (max-width:600px){header{align-items:flex-start;flex-direction:column;gap:8px}header .status{text-align:left}.hotspot{border-radius:8px}.hint{font-size:12px}footer{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>SECOND CONTACT · Interactive concept</strong><span class="status">UNOFFICIAL DEMO · NOT AN OFFICIAL CONTEST RESULT</span></header>
+<main>
+<section id="step1" class="active" aria-label="Birinci səhifə">
+  <div class="frame"><img src="assets/page1.webp" width="1628" height="966" alt="Top 100 banneri və iki film kartı" fetchpriority="high"><button id="top100" class="hotspot" type="button" aria-label="Top 100 siyahısını aç" onclick="go(2)">Top 100</button></div>
+  <p class="hint">Davam etmək üçün şəkildəki <b>TOP 100 / GET ON THE LIST</b> bannerinə toxun.</p>
+</section>
+<section id="step2" aria-label="İkinci səhifə">
+  <div class="frame"><img src="assets/page2.webp" width="1402" height="1122" alt="Second Contact layihə səhifəsinin nümunəsi"><button id="place60" class="hotspot" type="button" aria-label="60th place detallarını aç" onclick="go(3)">60th place</button></div>
+  <p class="hint">Davam etmək üçün şəkildəki sarı <b>60th place</b> düyməsinə toxun.</p>
+  <div class="toolbar"><button type="button" onclick="go(1)">← Geri</button></div>
+</section>
+<section id="step3" aria-label="Üçüncü səhifə">
+  <div class="frame"><img src="assets/page3.webp" width="1340" height="1174" alt="Second Contact üçün nümunə elan və profil dizaynı"></div>
+  <div class="toolbar"><button type="button" onclick="go(2)">← Geri</button><button type="button" onclick="go(1)">↺ Başlanğıca qayıt</button></div>
+</section>
+</main>
+<footer>Independent visual demonstration using supplied mockup images. This page is not affiliated with Higgsfield and does not verify any ranking, award or payment.</footer>
+<script>
+function go(n){
+ if(![1,2,3].includes(n))return;
+ for(let i=1;i<=3;i++)document.getElementById('step'+i).classList.toggle('active',i===n);
+ history.replaceState(null,'','#page'+n);
+ window.scrollTo({top:0,behavior:'instant'});
+ document.title='Second Contact · Page '+n+' · Concept Demo';
+}
+function restore(){const n=Number((location.hash.match(/^#page([123])$/)||[])[1]||1);go(n)}
+window.addEventListener('hashchange',restore);restore();
+</script>
+</body></html>
